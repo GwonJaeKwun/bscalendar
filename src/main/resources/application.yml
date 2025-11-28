@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: bscalendar
+  config:
+    import:
+      - optional:file:.env[.properties]
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: ${MARIA_URL}
+    username: ${MARIA_USERNAME}
+    password: ${MARIA_PASSWORD}
+  data:
+    redis:
+      host: localhost
+      port: 6379
+server:
+  port: 9090
+  servlet:
+    context-path: /
+    encoding:
+      force: true
+    jsp:
+      init-parameters:
+        development: true
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+
+jwt:
+  issuer: eg.com
+  expiration: 86400000
+  refresh: 86400000
+  secret: ${SECRET_KEY}
+  
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
